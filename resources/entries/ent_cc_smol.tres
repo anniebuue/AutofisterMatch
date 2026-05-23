@@ -1,0 +1,17 @@
+[gd_resource type="Resource" load_steps=7 format=2]
+
+[ext_resource path="res://scripts/data_entry.gd" type="Script" id=1]
+[ext_resource path="res://assets/Untitled248_20260523025835.png" type="Texture" id=2]
+[ext_resource path="res://assets/Untitled248_20260523025842.png" type="Texture" id=3]
+[ext_resource path="res://assets/Untitled248_20260523025837.png" type="Texture" id=4]
+[ext_resource path="res://assets/Untitled248_20260523025839.png" type="Texture" id=5]
+[ext_resource path="res://assets/Untitled248_20260523025840.png" type="Texture" id=6]
+
+[resource]
+script = ExtResource( 1 )
+name = "Smol Cecilia Immewgween"
+hair = ExtResource( 2 )
+bottom = ExtResource( 5 )
+top = ExtResource( 4 )
+eyes = ExtResource( 6 )
+mouth = ExtResource( 3 )

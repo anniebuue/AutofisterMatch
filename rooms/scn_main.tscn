@@ -1,0 +1,193 @@
+[gd_scene load_steps=12 format=2]
+
+[ext_resource path="res://scripts/main.gd" type="Script" id=1]
+[ext_resource path="res://assets/Untitled248_20260523024034.png" type="Texture" id=2]
+[ext_resource path="res://resources/entries/ent_otomo.tres" type="Resource" id=3]
+[ext_resource path="res://resources/entries/ent_imgreen.tres" type="Resource" id=4]
+[ext_resource path="res://resources/entries/ent_grem.tres" type="Resource" id=5]
+[ext_resource path="res://resources/entries/ent_cc_smol.tres" type="Resource" id=6]
+[ext_resource path="res://resources/entries/ent_murin.tres" type="Resource" id=7]
+[ext_resource path="res://resources/entries/ent_gg_smol.tres" type="Resource" id=8]
+[ext_resource path="res://resources/thm_default.tres" type="Theme" id=9]
+[ext_resource path="res://assets/Autofister_Place.png" type="Texture" id=10]
+[ext_resource path="res://assets/Autofister_Reset.png" type="Texture" id=11]
+
+[node name="Main" type="Node"]
+script = ExtResource( 1 )
+entries = [ ExtResource( 7 ), ExtResource( 4 ), ExtResource( 5 ), ExtResource( 3 ), ExtResource( 8 ), ExtResource( 6 ) ]
+shuffle_mouth = NodePath("Shuffle/Mouth")
+shuffle_eyes = NodePath("Shuffle/Eyes")
+shuffle_hair = NodePath("Shuffle/Hair")
+shuffle_top = NodePath("Shuffle/Top")
+shuffle_bottom = NodePath("Shuffle/Bottom")
+label_mouth = NodePath("UI/HBoxContainer/Labels/Mouth/Value")
+label_eyes = NodePath("UI/HBoxContainer/Labels/Eyes/Value")
+label_hair = NodePath("UI/HBoxContainer/Labels/Hair/Value")
+label_top = NodePath("UI/HBoxContainer/Labels/Top/Value")
+label_bottom = NodePath("UI/HBoxContainer/Labels/Bottom/Value")
+label_name = NodePath("UI/Name/Value")
+
+[node name="White" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Base" type="Sprite" parent="."]
+texture = ExtResource( 2 )
+centered = false
+
+[node name="Shuffle" type="Node2D" parent="."]
+
+[node name="Hair" type="Sprite" parent="Shuffle"]
+centered = false
+
+[node name="Mouth" type="Sprite" parent="Shuffle"]
+centered = false
+
+[node name="Eyes" type="Sprite" parent="Shuffle"]
+centered = false
+
+[node name="Top" type="Sprite" parent="Shuffle"]
+centered = false
+
+[node name="Bottom" type="Sprite" parent="Shuffle"]
+centered = false
+
+[node name="UI" type="Control" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource( 9 )
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI"]
+anchor_right = 1.0
+alignment = 2
+
+[node name="Labels" type="VBoxContainer" parent="UI/HBoxContainer"]
+visible = false
+margin_left = 177.0
+margin_right = 256.0
+margin_bottom = 60.0
+alignment = 2
+
+[node name="Mouth" type="HBoxContainer" parent="UI/HBoxContainer/Labels"]
+margin_right = 79.0
+margin_bottom = 12.0
+alignment = 2
+
+[node name="Value" type="Label" parent="UI/HBoxContainer/Labels/Mouth"]
+margin_left = 7.0
+margin_right = 44.0
+margin_bottom = 12.0
+text = "Default"
+
+[node name="Label" type="Label" parent="UI/HBoxContainer/Labels/Mouth"]
+margin_left = 44.0
+margin_right = 79.0
+margin_bottom = 12.0
+text = " /Mouth"
+
+[node name="Eyes" type="HBoxContainer" parent="UI/HBoxContainer/Labels"]
+margin_top = 12.0
+margin_right = 79.0
+margin_bottom = 24.0
+alignment = 2
+
+[node name="Value" type="Label" parent="UI/HBoxContainer/Labels/Eyes"]
+margin_left = 14.0
+margin_right = 51.0
+margin_bottom = 12.0
+text = "Default"
+
+[node name="Label" type="Label" parent="UI/HBoxContainer/Labels/Eyes"]
+margin_left = 51.0
+margin_right = 79.0
+margin_bottom = 12.0
+text = " /Eyes"
+
+[node name="Hair" type="HBoxContainer" parent="UI/HBoxContainer/Labels"]
+margin_top = 24.0
+margin_right = 79.0
+margin_bottom = 36.0
+alignment = 2
+
+[node name="Value" type="Label" parent="UI/HBoxContainer/Labels/Hair"]
+margin_left = 17.0
+margin_right = 54.0
+margin_bottom = 12.0
+text = "Default"
+
+[node name="Label" type="Label" parent="UI/HBoxContainer/Labels/Hair"]
+margin_left = 54.0
+margin_right = 79.0
+margin_bottom = 12.0
+text = " /Hair"
+
+[node name="Top" type="HBoxContainer" parent="UI/HBoxContainer/Labels"]
+margin_top = 36.0
+margin_right = 79.0
+margin_bottom = 48.0
+alignment = 2
+
+[node name="Value" type="Label" parent="UI/HBoxContainer/Labels/Top"]
+margin_left = 18.0
+margin_right = 55.0
+margin_bottom = 12.0
+text = "Default"
+
+[node name="Label" type="Label" parent="UI/HBoxContainer/Labels/Top"]
+margin_left = 55.0
+margin_right = 79.0
+margin_bottom = 12.0
+text = " /Top"
+
+[node name="Bottom" type="HBoxContainer" parent="UI/HBoxContainer/Labels"]
+margin_top = 48.0
+margin_right = 79.0
+margin_bottom = 60.0
+alignment = 2
+
+[node name="Value" type="Label" parent="UI/HBoxContainer/Labels/Bottom"]
+margin_right = 37.0
+margin_bottom = 12.0
+text = "Default"
+
+[node name="Label" type="Label" parent="UI/HBoxContainer/Labels/Bottom"]
+margin_left = 37.0
+margin_right = 79.0
+margin_bottom = 12.0
+text = " /Bottom"
+
+[node name="Name" type="VBoxContainer" parent="UI"]
+anchor_right = 1.0
+alignment = 1
+
+[node name="Label" type="Label" parent="UI/Name"]
+margin_right = 256.0
+margin_bottom = 12.0
+text = "You just made: "
+align = 1
+
+[node name="Value" type="Label" parent="UI/Name"]
+margin_top = 12.0
+margin_right = 256.0
+margin_bottom = 24.0
+text = "DEFAULT"
+align = 1
+valign = 1
+
+[node name="Label" type="Label" parent="UI"]
+margin_left = 179.0
+margin_top = 163.0
+margin_right = 249.0
+margin_bottom = 175.0
+text = "<- speen to win"
+
+[node name="PlaceButton" type="TouchScreenButton" parent="."]
+position = Vector2( 83, 155 )
+normal = ExtResource( 10 )
+
+[node name="ResetButton" type="TouchScreenButton" parent="."]
+position = Vector2( 7, 156 )
+normal = ExtResource( 11 )
+
+[connection signal="pressed" from="PlaceButton" to="." method="move_to_next_shuffle"]
+[connection signal="pressed" from="ResetButton" to="." method="reset"]
